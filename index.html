@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Georgia, serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #b3d9ff, #9fc8ff);
+    }
+
+    /* Flex wrapper to place SVG left and boxes right */
+    .wrapper {
+      display: flex;
+      align-items: center;
+      gap: 50px; /* space between SVG and boxes */
+      position: relative;
+      z-index: 1;
+    }
+
+    .my-svg {
+      width: 400px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .box {
+      width: 600px;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      text-align: center;
+      font-size: 1.4em;
+      text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.35);
+      margin-bottom: 15px;
+    }
+
+    .box.small {
+      width: 400px;
+      padding: 15px;
+      font-size: 1.4em;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.35);
+      margin-top: 10px;
+
+      position: fixed;   /* use fixed so it sticks to the viewport bottom */
+      bottom: 30px;      /* distance from bottom */
+      left: 50%;         /* center horizontally */
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -50px;
+      font-size: 20px;
+      color: white;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .wrapper {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .my-svg {
+        width: 80%;
+      }
+
+      .box {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <!-- SVG on the left -->
+    <svg class="my-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720"><clipPath id="a"><path d="M0 0h960v720H0z"/></clipPath><g clip-path="url(#a)"><path fill="none" d="M0 0h960v720H0zM551.067 343.236l219.37 132.85"/><path stroke="#5d3002" stroke-linecap="butt" stroke-linejoin="round" stroke-width="24.373" d="m551.067 343.236 219.37 132.85"/><path fill="none" d="m751.94 417.507-46.047 23.78"/><path stroke="#5d3002" stroke-linecap="butt" stroke-linejoin="round" stroke-width="24.373" d="m751.94 417.507-46.047 23.78"/><path fill="none" d="m687.329 502.891-5.197-79.717"/><path stroke="#5d3002" stroke-linecap="butt" stroke-linejoin="round" stroke-width="24.373" d="m687.329 502.891-5.197-79.717"/><path fill="#eff6fb" fill-rule="evenodd" d="M316.265 576.23c0-79.406 71.014-143.779 158.614-143.779s158.614 64.373 158.614 143.78S562.48 720.01 474.88 720.01s-158.614-64.373-158.614-143.78"/><path fill="#eff6fb" fill-rule="evenodd" d="M342.874 417.85c0-69.266 59.105-125.417 132.015-125.417 35.013 0 68.592 13.214 93.35 36.734s38.666 55.42 38.666 88.683c0 69.266-59.105 125.418-132.016 125.418-72.91 0-132.015-56.152-132.015-125.418"/><g filter="url(#b)"><use xlink:href="#c" transform="translate(0 10.156)"/></g><defs><filter id="b" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="13.202"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".32" type="linear"/></feComponentTransfer></filter></defs><path id="c" fill="#980000" fill-rule="evenodd" d="M371.963 309.896c0-31.868 47.74-57.701 106.63-57.701s106.63 25.833 106.63 57.7-47.74 57.701-106.63 57.701-106.63-25.833-106.63-57.7"/><path fill="#eff6fb" fill-rule="evenodd" d="M363.855 217.669c0-61.621 49.706-111.575 111.023-111.575 29.445 0 57.685 11.755 78.506 32.68s32.518 49.303 32.518 78.895c0 61.62-49.707 111.574-111.024 111.574S363.855 279.29 363.855 217.67"/><g filter="url(#d)"><use xlink:href="#e"/></g><defs><filter id="d" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="e" fill="#000" fill-rule="evenodd" d="M462.227 394.416c0-9.437 7.333-17.087 16.378-17.087 4.344 0 8.51 1.8 11.581 5.005 3.072 3.204 4.797 7.55 4.797 12.082 0 9.436-7.332 17.086-16.378 17.086s-16.378-7.65-16.378-17.086"/><g filter="url(#f)"><use xlink:href="#g"/></g><defs><filter id="f" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="g" fill="#000" fill-rule="evenodd" d="M462.227 445.66c0-9.437 7.333-17.087 16.378-17.087 4.344 0 8.51 1.8 11.581 5.005 3.072 3.204 4.797 7.55 4.797 12.082 0 9.436-7.332 17.086-16.378 17.086s-16.378-7.65-16.378-17.086"/><g filter="url(#h)"><use xlink:href="#i"/></g><defs><filter id="h" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="i" fill="#000" fill-rule="evenodd" d="M462.227 507.96c0-9.436 7.333-17.086 16.378-17.086 4.344 0 8.51 1.8 11.581 5.004 3.072 3.205 4.797 7.55 4.797 12.082 0 9.437-7.332 17.087-16.378 17.087s-16.378-7.65-16.378-17.087"/><g filter="url(#j)"><use xlink:href="#k"/></g><defs><filter id="j" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="k" fill="#000" fill-rule="evenodd" d="M462.227 566.886c0-9.436 7.333-17.086 16.378-17.086 4.344 0 8.51 1.8 11.581 5.004 3.072 3.205 4.797 7.55 4.797 12.082 0 9.437-7.332 17.087-16.378 17.087s-16.378-7.65-16.378-17.087"/><g filter="url(#l)"><use xlink:href="#m"/></g><defs><filter id="l" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="m" fill="#000" fill-rule="evenodd" d="M462.227 621.505c0-9.437 7.333-17.087 16.378-17.087 4.344 0 8.51 1.8 11.581 5.005 3.072 3.204 4.797 7.55 4.797 12.082 0 9.437-7.332 17.087-16.378 17.087s-16.378-7.65-16.378-17.087"/><g filter="url(#n)"><use xlink:href="#o"/></g><defs><filter id="n" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="o" fill="#000" fill-rule="evenodd" d="M411.188 204.147c0-9.436 6.17-17.086 13.78-17.086 3.655 0 7.16 1.8 9.744 5.004 2.584 3.205 4.036 7.55 4.036 12.082 0 9.437-6.17 17.087-13.78 17.087s-13.78-7.65-13.78-17.087"/><g filter="url(#p)"><use xlink:href="#q"/></g><defs><filter id="p" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="q" fill="#000" fill-rule="evenodd" d="M509.423 182.808c0-9.437 6.169-17.087 13.78-17.087 3.654 0 7.159 1.8 9.743 5.004 2.584 3.205 4.036 7.55 4.036 12.083 0 9.436-6.17 17.086-13.78 17.086s-13.78-7.65-13.78-17.086"/><g filter="url(#r)"><use xlink:href="#s"/></g><defs><filter id="r" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="s" fill="#000" fill-rule="evenodd" d="M421.387 284.834c0-6.854 4.836-12.41 10.803-12.41 2.865 0 5.613 1.307 7.639 3.635s3.164 5.483 3.164 8.775c0 6.853-4.837 12.409-10.803 12.409s-10.803-5.556-10.803-12.41"/><g filter="url(#t)"><use xlink:href="#u"/></g><defs><filter id="t" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="u" fill="#000" fill-rule="evenodd" d="M447.01 304.087c0-6.854 4.836-12.41 10.803-12.41 2.865 0 5.613 1.308 7.639 3.635s3.164 5.484 3.164 8.775c0 6.853-4.837 12.41-10.803 12.41s-10.804-5.557-10.804-12.41"/><g filter="url(#v)"><use xlink:href="#w"/></g><defs><filter id="v" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="w" fill="#000" fill-rule="evenodd" d="M475.729 309.66c0-6.854 4.836-12.41 10.803-12.41 2.865 0 5.613 1.307 7.639 3.635s3.164 5.483 3.164 8.775c0 6.853-4.837 12.409-10.803 12.409s-10.803-5.556-10.803-12.41"/><g filter="url(#x)"><use xlink:href="#y"/></g><defs><filter id="x" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="y" fill="#000" fill-rule="evenodd" d="M504.43 298.573c0-6.854 4.837-12.41 10.803-12.41 2.865 0 5.613 1.308 7.639 3.635s3.164 5.484 3.164 8.775c0 6.853-4.837 12.41-10.803 12.41s-10.803-5.557-10.803-12.41"/><g filter="url(#z)"><use xlink:href="#A"/></g><defs><filter id="z" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="18.28"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".52" type="linear"/></feComponentTransfer></filter></defs><path id="A" fill="#000" fill-rule="evenodd" d="M525.164 273.747c0-6.854 4.836-12.41 10.803-12.41 2.865 0 5.613 1.308 7.639 3.635s3.164 5.484 3.164 8.775c0 6.853-4.837 12.41-10.803 12.41s-10.804-5.557-10.804-12.41"/><path fill="#101010" fill-rule="evenodd" d="M336.963 183.706c-5.914-13.072 38.153-45.808 98.426-73.118s113.928-38.851 119.842-25.78c5.914 13.073-38.152 45.809-98.425 73.119s-113.928 38.852-119.843 25.78"/><path fill="#980000" fill-rule="evenodd" d="M369.908 141.739c2.583 5.148 32.26-4.54 66.284-21.64C470.216 103 495.704 84.965 493.12 79.818l11.62 23.153c2.584 5.148-22.903 23.183-56.927 40.282s-63.701 26.787-66.285 21.64z"/><path fill="#c16666" fill-rule="evenodd" d="M369.908 141.739c-2.584-5.148 22.904-23.182 56.928-40.281 34.024-17.1 63.7-26.788 66.284-21.64S470.216 103 436.192 120.099c-34.024 17.1-63.7 26.788-66.284 21.64"/><path fill="none" d="M493.12 79.818c2.584 5.147-22.904 23.182-56.928 40.281-34.024 17.1-63.7 26.788-66.284 21.64s22.904-23.182 56.928-40.281c34.024-17.1 63.7-26.788 66.284-21.64l11.62 23.153c2.584 5.148-22.903 23.183-56.927 40.282s-63.701 26.787-66.285 21.64l-11.62-23.154"/><path fill="#de7d17" fill-rule="evenodd" d="m470.47 207.033 123.465 23.575-123.465 23.575z"/><path fill="none" d="M364.569 379.408 204.128 239.692"/><path stroke="#5d3002" stroke-linecap="butt" stroke-linejoin="round" stroke-width="24.373" d="M364.569 379.408 204.128 239.692"/><path fill="none" d="m189.563 294.347 71.843-8.945"/><path stroke="#5d3002" stroke-linecap="butt" stroke-linejoin="round" stroke-width="24.373" d="m189.563 294.347 71.843-8.945"/><path fill="none" d="M299.541 263.545v52.66"/><path stroke="#5d3002" stroke-linecap="butt" stroke-linejoin="round" stroke-width="24.373" d="M299.541 263.545v52.66"/><path fill="#171717" fill-rule="evenodd" d="M335.76 73.17c3.127 6.22 33.244-2.6 67.268-19.7s59.071-36.002 55.945-42.22l33.968 67.559c3.127 6.218-21.92 25.121-55.945 42.22-34.024 17.1-64.14 25.92-67.267 19.7z"/><path fill="#737373" fill-rule="evenodd" d="M335.76 73.17c-3.127-6.218 21.92-25.12 55.945-42.22s64.14-25.92 67.268-19.7c3.126 6.218-21.921 25.12-55.945 42.22s-64.141 25.92-67.268 19.7"/><path fill="none" d="M458.973 11.25c3.126 6.218-21.921 25.12-55.945 42.22s-64.141 25.92-67.268 19.7c-3.127-6.218 21.92-25.12 55.945-42.22s64.14-25.92 67.268-19.7l33.968 67.559c3.127 6.218-21.92 25.121-55.945 42.22-34.024 17.1-64.14 25.92-67.267 19.7L335.76 73.172"/><path fill="#101010" fill-rule="evenodd" d="M336.177 74.738c-3.357-6.731 21.63-26.092 55.811-43.244C426.17 14.343 456.6 5.896 459.957 12.628s-21.63 26.093-55.811 43.244-64.611 25.598-67.969 18.866"/><g filter="url(#B)"><use xlink:href="#C" transform="translate(0 10.156)"/></g><defs><filter id="B" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="13.202"/><feComponentTransfer color-interpolation-filters="sRGB" in="blur"><feFuncR slope="0" type="linear"/><feFuncG slope="0" type="linear"/><feFuncB slope="0" type="linear"/><feFuncA slope=".32" type="linear"/></feComponentTransfer></filter></defs><path id="C" fill="#980000" fill-rule="evenodd" d="m567.247 324.245 18.335 57.085-9.132 6.135 24.286 49.37-9.207 7.543 28.914 82.039-52.98-64.5 11.176-7.975-32.856-41.257 13.163-11.516-34.704-43.293z"/></g></svg>
+
+
+    <!-- Boxes on the right -->
+    <div class="container">
+      <div class="box">
+        致我最深愛與渴望的人，頌賢，祝你聖誕快樂，新年愉快。 <br> <br> ❄ <br> <br> 能夠與你在一起，我感到非常幸運。我相信我們能克服一切困境，共同擁有未來。 <br> <br> 希望當你獨處、想起我時，你的心會被溫暖充滿。 <br> <br> 你係我嘅陽光。 <br> <br> 一直以來都是我的榮幸。我愛你 ♡
+      </div>
+      <div class="box small">
+        (*≧ω≦) 「亞德里恩」 12/23/2025
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const numSnowflakes = 50;
+    const snowflakeOptions = ['❆', '✻', '♥']; // snowflakes, hearts, stars
+
+    for (let i = 0; i < numSnowflakes; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snowflake';
+
+      snow.textContent = snowflakeOptions[Math.floor(Math.random() * snowflakeOptions.length)];
+
+      snow.style.left = Math.random() * window.innerWidth + 'px';
+
+      const size = Math.random() * 8 + 15;
+      snow.style.fontSize = size + 'px';
+
+      const duration = Math.random() * 10 + 7;
+      snow.style.animationDuration = duration + 's';
+
+      snow.style.opacity = Math.random() * 0.4 + 0.5;
+
+      const delay = Math.random() * 10;
+      snow.style.animationDelay = delay + 's';
+
+      document.body.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>
